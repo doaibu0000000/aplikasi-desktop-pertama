@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Practical Tools Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* Reset & Base Styles */
+        *, ::before, ::after { box-sizing: border-box; border-width: 0; border-style: solid; border-color: #e5e7eb; }
+        html { line-height: 1.5; -webkit-text-size-adjust: 100%; -moz-tab-size: 4; tab-size: 4; font-family: 'Inter', sans-serif; }
+        body { margin: 0; line-height: inherit; background-color: #111315; color: #EBECEF; min-height: 100vh; display: flex; padding: 1.5rem; gap: 1.5rem; -webkit-user-select: none; user-select: none; touch-action: manipulation; }
+
+        /* Layout & Sidebar Component */
+        aside { width: 16rem; bg-color: #1A1D20; background: #1A1D20; border-radius: 1rem; padding: 1.25rem; display: flex; flex-direction: column; border: 1px solid #26292B; flex-shrink: 0; }
+        nav { display: flex; flex-direction: column; gap: 0.25rem; }
+
+        /* Sidebar Links */
+        .nav-link { padding: 0.625rem 1rem; border-radius: 0.75rem; font-size: 0.875rem; font-weight: 500; color: #94a3b8; text-decoration: none; transition: color 0.2s, background-color: #22262A; }
+        .nav-link:hover { background-color: #22262A; color: #ffffff; }
+        .nav-link.active { font-weight: 600; background-color: #22262A; color: #ffffff; border: 1px solid #313539; }
+
+        /* Main Content */
+        main { flex-grow: 1; background-color: #1A1D20; border-radius: 1rem; padding: 2rem; border: 1px solid #26292B; display: flex; flex-direction: column; gap: 1.5rem; }
+        .title { font-size: 1.25rem; font-weight: 700; color: #ffffff; margin: 0; }
+        .subtitle { font-size: 0.875rem; color: #94a3b8; margin-top: 0.25rem; margin-bottom: 0; }
+
+        /* Form Controls */
+        textarea { w-width: 100%; background-color: #282B2E; border: 1px solid #383C41; border-radius: 0.75rem; padding: 1rem; font-size: 0.875rem; font-family: monospace; color: #e2e8f0; outline: none; resize: none; transition: border-color 0.2s; }
+        textarea:focus { border-color: #3b82f6; }
+        .input-box { height: 11rem; width: 100%; }
+        .output-box { width: 100%; flex-grow: 1; background-color: #111315; border: 1px solid #26292B; color: #60a5fa; min-height: 160px; }
+
+        /* Button */
+        button { background-color: #2563EB; color: #ffffff; font-size: 0.875rem; font-weight: 600; padding: 0.625rem 1.25rem; border-radius: 0.75rem; cursor: pointer; transition: background-color 0.2s; border: none; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1); width: fit-content; }
+        button:hover { background-color: #1D4ED8; }
+        button:active { transform: scale(0.98); }
+        button:disabled { background-color: #4b5563; color: #9ca3af; cursor: not-allowed; }
+
+        .label { font-size: 0.875rem; font-weight: 500; color: #94a3b8; margin-bottom: 0.5rem; display: block; }
+    </style>
+</head>
+<body>
+
+    <aside>
+        <h2 style="font-size: 1.125rem; font-weight: 700; color: #ffffff; padding: 0 0.75rem; margin-top: 0; margin-bottom: 1.5rem; tracking-ratio: 0.05em;">Practical Tools</h2>
+        <nav>
+            <a href="#" class="nav-link">Cookie</a>
+            <a href="#" class="nav-link">Text Editor</a>
+            <a href="#" class="nav-link">Card Key Splitter</a>
+            <a href="#" class="nav-link">Html Image</a>
+            <a href="#" class="nav-link">Link Html</a>
+            <a href="#" class="nav-link">Merge Files</a>
+            <a href="#" class="nav-link">JSON</a>
+            <a href="#" class="nav-link">Account</a>
+            <a href="#" class="nav-link active">Fb Link</a>
+        </nav>
+    </aside>
+
+    <main>
+        <div>
+            <h1 class="title">Fb Link Generator</h1>
+            <p class="subtitle">Enter Fb UID &nbsp;(One per line)</p>
+        </div>
+
+        <div style="display: flex; flex-direction: column;">
+            <textarea id="uid-input" class="input-box" placeholder="Example:&#10;100012345678901&#10;100098765432109"></textarea>
+        </div>
+
+        <div>
+            <button id="generate-btn">Generate FB Links</button>
+        </div>
+
+        <div style="display: flex; flex-direction: column; flex-grow: 1;">
+            <label class="label">Generated Results</label>
+            <textarea id="result-output" class="output-box" readonly></textarea>
+        </div>
+    </main>
+
+    <script>
+        const generateBtn = document.getElementById('generate-btn');
+        const uidInput = document.getElementById('uid-input');
+        const resultOutput = document.getElementById('result-output');
+
+        generateBtn.onclick = async () => {
+            const rawInput = uidInput.value;
+            if (!rawInput.trim()) return;
+
+            generateBtn.innerText = "Processing...";
+            generateBtn.disabled = true;
+
+            const result = await pywebview.api.generate_fb_links(rawInput);
+
+            resultOutput.value = result;
+            generateBtn.innerText = "Generate FB Links";
+            generateBtn.disabled = false;
+        };
+    </script>
+</body>
+</html>
